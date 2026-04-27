@@ -1,0 +1,14 @@
+Corner Grocer Item Tracker
+Project Summary
+The Corner Grocer Item Tracker was developed to solve a real-world inventory management problem: analyzing the frequency of item purchases from a text-based input file. The program reads a list of items sold throughout the day, calculates their total frequencies using a map, and provides the user with an interactive menu to search for specific items, view a full list of frequencies, or display a visual histogram of purchase data. It also includes a persistence layer by automatically generating a frequency.dat backup file upon initialization.
+
+Reflection
+I believe I handled the data structure selection particularly well. By using a map from the Standard Template Library, I was able to efficiently pair item names with their counts, ensuring logarithmic lookup and insertion times while keeping the data sorted alphabetically by default.
+
+I could enhance the code by implementing input sanitization for item searches. Currently, if a user searches for a lowercase item name while the file contains capitalized entries, the program will return zero. Converting all input and stored keys to a uniform case would make the program significantly more robust and user-friendly.
+
+The most challenging piece of the project was designing the histogram output logic to ensure the asterisks aligned properly with the item labels. I overcame this by utilizing the iomanip library, specifically using fixed-width manipulators to create a clean, tabular format for the output.
+
+The skills gained in file handling, specifically reading from and writing to different file formats, are directly transferable to future coursework in database management. Additionally, the practice of creating a constructor that performs automatic setup, such as loading data and creating backups, is a pattern I can apply to many future software engineering projects.
+
+I made this program maintainable by following an Object-Oriented Programming approach, encapsulating the data loading and reporting logic within a dedicated class. I also used descriptive variable names and clear comments to ensure the logic is easy for other developers to follow and adapt for different inventory needs.
